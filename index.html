@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Contacts</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #f4f4f4;
+        padding: 20px;
+    }
+
+    h1 {
+        text-align: center;
+    }
+
+    table {
+        width: 60%;
+        margin: 20px auto;
+        border-collapse: collapse;
+        background-color: #ffffff;
+    }
+
+    th, td {
+        border: 1px solid #ccc;
+        padding: 10px;
+        text-align: center;
+    }
+
+    th {
+        background-color: #333;
+        color: white;
+    }
+
+    button {
+        display: block;
+        margin: 20px auto;
+        padding: 10px 20px;
+        font-size: 16px;
+        cursor: pointer;
+    }
+
+    #result {
+        text-align: center;
+        font-size: 18px;
+        margin-top: 20px;
+        font-weight: bold;
+    }
+</style>
+</head>
+
+<body>
+
+<h1>Contacts Database</h1>
+
+<table>
+    <tr>
+        <th>Slot #</th>
+        <th>Name</th>
+    </tr>
+    <tr><td>0</td><td>Arnold</td></tr>
+    <tr><td>1</td><td>Sly</td></tr>
+    <tr><td>2</td><td>Dwayne</td></tr>
+    <tr><td>3</td><td>Vin</td></tr>
+    <tr><td>4</td><td>JCVD</td></tr>
+    <tr><td>5</td><td>Steven</td></tr>
+</table>
+
+<button onclick="startSearch()">Select a Contact</button>
+
+<div id="result"></div>
+
+<script>
+    var contacts = ["Arnold", "Sly", "Dwayne", "Vin", "JCVD", "Steven"];
+    var keepGoing = true;
+
+    while (false) {
+        // placeholder to show understanding of while loops before button click
+    }
+
+    function startSearch() {
+        keepGoing = true;
+
+        while (keepGoing) {
+            var slot = prompt("Enter a slot number (0 - 5):");
+
+            if (slot !== null && slot >= 0 && slot < contacts.length) {
+                document.getElementById("result").innerHTML =
+                    "You selected " + contacts[slot] + ".";
+            } else {
+                alert("That name is not found. Please try again.");
+            }
+
+            var again = prompt("Would you like to search for another name? (yes or no)");
+
+            if (again === null || again.toLowerCase() !== "yes") {
+                keepGoing = false;
+            }
+        }
+    }
+</script>
+
+</body>
+</html>
